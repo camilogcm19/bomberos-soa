@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141a22">
   <title>Central de Bomberos · Panel SOA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="salto" href="#panel-mapa">Saltar al contenido</a>
+
   <header class="topbar">
     <div class="marca">
       <span class="logo" aria-hidden="true">🚒</span>
       <div>
         <h1>Central de Bomberos</h1>
-        <p>Panel de despacho </p>
+        <p>Panel de despacho</p>
       </div>
     </div>
-    <div class="servicios-estado" aria-label="Estado de los servicios">
+    <div class="servicios-estado" role="group" aria-label="Estado de los servicios">
       <span class="pill" id="pill-unidades"><i></i>Unidades</span>
       <span class="pill" id="pill-reportes"><i></i>Reportes</span>
       <span class="pill" id="pill-comunicacion"><i></i>Comunicación</span>
@@ -26,29 +32,30 @@
 
   <main class="tablero">
     <!-- ============ MAPA EN VIVO (Servicio de Unidades) ============ -->
-    <section class="panel" id="panel-mapa">
+    <section class="panel" id="panel-mapa" aria-labelledby="t-mapa">
       <div class="panel-cabecera">
-        <h2>Mapa en vivo</h2>
+        <h2 id="t-mapa">Mapa en vivo</h2>
         <span class="etiqueta">fn: unidades</span>
       </div>
       <div class="mapa-contenedor">
         <div id="mapa"></div>
         <div class="desconectado" id="caida-unidades" role="alert">
-          ⚠ Servicio de Unidades fuera de línea<br><small>Se muestra la última posición conocida</small>
+          <strong>⚠ Servicio de Unidades fuera de línea</strong>
+          <small>Se muestra la última posición conocida</small>
         </div>
       </div>
       <div class="simulador">
         <select id="sim-unidad" aria-label="Unidad a simular"></select>
         <button type="button" id="btn-simular" class="btn btn-primario">▶ Simular recorrido</button>
       </div>
-      <p class="ayuda">Tip: haz clic en el mapa para elegir el destino del recorrido.</p>
+      <p class="ayuda">Haz clic en el mapa para elegir el destino del recorrido.</p>
       <ul class="lista-unidades" id="lista-unidades"></ul>
     </section>
 
     <!-- ============ REPORTES (Servicio de Reportes) ============ -->
-    <section class="panel" id="panel-reportes">
+    <section class="panel" id="panel-reportes" aria-labelledby="t-reportes">
       <div class="panel-cabecera">
-        <h2>Bitácora de reportes</h2>
+        <h2 id="t-reportes">Bitácora de reportes</h2>
         <span class="etiqueta">fn: reportes</span>
       </div>
       <div class="desconectado-banda" id="caida-reportes" role="alert">
@@ -88,12 +95,12 @@
         <table class="tabla">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Tipo</th>
-              <th>Dirección</th>
-              <th>Unidad</th>
-              <th>Hora</th>
-              <th aria-label="Acciones"></th>
+              <th scope="col">#</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Dirección</th>
+              <th scope="col">Unidad</th>
+              <th scope="col">Hora</th>
+              <th scope="col" aria-label="Acciones"></th>
             </tr>
           </thead>
           <tbody id="tabla-reportes"></tbody>
@@ -102,9 +109,9 @@
     </section>
 
     <!-- ============ COMUNICACIÓN (Servicio de Comunicación) ============ -->
-    <section class="panel" id="panel-chat">
+    <section class="panel" id="panel-chat" aria-labelledby="t-chat">
       <div class="panel-cabecera">
-        <h2>Comunicación</h2>
+        <h2 id="t-chat">Comunicación</h2>
         <span class="etiqueta">fn: mensajes</span>
       </div>
       <div class="desconectado-banda" id="caida-comunicacion" role="alert">
@@ -120,7 +127,7 @@
         <button type="button" class="btn btn-alerta" data-texto="Solicitar apoyo" data-tipo="alerta">🆘 Solicitar apoyo</button>
       </div>
       <form id="form-chat" class="chat-envio">
-        <input id="txt-mensaje" type="text" placeholder="Escribe un mensaje corto…" maxlength="280" autocomplete="off">
+        <input id="txt-mensaje" type="text" placeholder="Escribe un mensaje corto…" maxlength="280" autocomplete="off" aria-label="Mensaje">
         <button class="btn btn-primario" type="submit">Enviar</button>
       </form>
     </section>
