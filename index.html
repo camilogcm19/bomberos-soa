@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Bomberos · Panel SOA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="marca">
+      <span class="logo">🚒</span>
+      <div>
+        <h1>Central de Bomberos</h1>
+        <p>Panel de despacho · Arquitectura Orientada a Servicios · Supabase + GitHub Pages</p>
+      </div>
+    </div>
+    <div class="servicios-estado">
+      <span class="pill" id="pill-unidades"><i></i>Unidades</span>
+      <span class="pill" id="pill-reportes"><i></i>Reportes</span>
+      <span class="pill" id="pill-comunicacion"><i></i>Comunicación</span>
+    </div>
+    <div class="reloj" id="reloj">--:--:--</div>
+  </header>
+
+  <main class="tablero">
+    <!-- ============ MAPA EN VIVO (Servicio de Unidades) ============ -->
+    <section class="panel" id="panel-mapa">
+      <div class="panel-cabecera">
+        <h2>Mapa en vivo</h2>
+        <span class="etiqueta">fn: unidades</span>
+      </div>
+      <div class="mapa-contenedor">
+        <div id="mapa"></div>
+        <div class="desconectado" id="caida-unidades">
+          ⚠ Servicio de Unidades fuera de línea<br><small>Se muestra la última posición conocida</small>
+        </div>
+      </div>
+      <div class="simulador">
+        <select id="sim-unidad" aria-label="Unidad a simular"></select>
+        <button id="btn-simular" class="btn btn-primario">▶ Simular recorrido</button>
+      </div>
+      <p class="ayuda">Tip: haz clic en el mapa para elegir el destino del recorrido.</p>
+      <ul class="lista-unidades" id="lista-unidades"></ul>
+    </section>
+
+    <!-- ============ REPORTES (Servicio de Reportes) ============ -->
+    <section class="panel" id="panel-reportes">
+      <div class="panel-cabecera">
+        <h2>Bitácora de reportes</h2>
+        <span class="etiqueta">fn: reportes</span>
+      </div>
+      <div class="desconectado-banda" id="caida-reportes">
+        ⚠ Servicio de Reportes fuera de línea. El mapa y el chat siguen funcionando.
+      </div>
+      <form id="form-reporte" class="formulario">
+        <div class="fila">
+          <label>Tipo de emergencia
+            <select name="tipo_incidente" required>
+              <option value="incendio">🔥 Incendio</option>
+              <option value="accidente_vial">🚗 Accidente vial</option>
+              <option value="rescate">🧗 Rescate</option>
+              <option value="fuga_gas">💨 Fuga de gas</option>
+              <option value="inundacion">🌊 Inundación</option>
+              <option value="otro">📌 Otro</option>
+            </select>
+          </label>
+          <label>Máquina disponible
+            <select name="unidad_id" id="sel-unidad-reporte" required></select>
+          </label>
+        </div>
+        <label>Dirección
+          <input name="direccion" type="text" placeholder="Ej. Blvd. Central y Calle 12, Guasave" required maxlength="150">
+        </label>
+        <label>Notas
+          <textarea name="notas" rows="2" placeholder="Detalles para la tripulación" maxlength="300"></textarea>
+        </label>
+        <button type="submit" class="btn btn-peligro">Despachar unidad</button>
+        <p class="aviso" id="aviso-reporte" role="status"></p>
+      </form>
+
+      <div class="tabla-cabecera">
+        <h3>Reportes activos <span class="contador" id="contador-activos">0</span></h3>
+        <label class="check"><input type="checkbox" id="ver-cerrados"> Ver cerrados</label>
+      </div>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <thead>
+            <tr><th>#</th><th>Tipo</th><th>Dirección</th><th>Unidad</th><th>Hora</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-reportes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ COMUNICACIÓN (Servicio de Comunicación) ============ -->
+    <section class="panel" id="panel-chat">
+      <div class="panel-cabecera">
+        <h2>Comunicación</h2>
+        <span class="etiqueta">fn: mensajes</span>
+      </div>
+      <div class="desconectado-banda" id="caida-comunicacion">
+        ⚠ Servicio de Comunicación fuera de línea
+      </div>
+      <label class="remitente">Hablando como
+        <select id="sel-remitente"><option value="Base">Base</option></select>
+      </label>
+      <div class="chat" id="chat"></div>
+      <div class="rapidos">
+        <button class="btn btn-rapido" data-texto="En camino" data-estado="en_ruta">🚒 En camino</button>
+        <button class="btn btn-rapido" data-texto="En escena" data-estado="en_escena">📍 En escena</button>
+        <button class="btn btn-alerta" data-texto="Solicitar apoyo" data-tipo="alerta">🆘 Solicitar apoyo</button>
+      </div>
+      <form id="form-chat" class="chat-envio">
+        <input id="txt-mensaje" type="text" placeholder="Escribe un mensaje corto…" maxlength="280" autocomplete="off">
+        <button class="btn btn-primario" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
