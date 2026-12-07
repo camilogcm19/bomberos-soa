@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "Proyecto Bomberos SOA (Supabase)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "https://uxnoowkopvtkyjekhrfj.supabase.co/functions/v1"
+    },
+    {
+      "key": "apikey",
+      "value": "sb_publishable_JeKeATlOWogK1QUiWDD39Q_8mXAKtj0"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Unidades y GPS",
+      "item": [
+        {
+          "name": "Salud",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/unidades/salud"
+          }
+        },
+        {
+          "name": "Listar unidades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/unidades"
+          }
+        },
+        {
+          "name": "Disponibles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/unidades?estado=disponible"
+          }
+        },
+        {
+          "name": "Unidad 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/unidades/1"
+          }
+        },
+        {
+          "name": "Actualizar ubicación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/unidades/1/ubicacion",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 25.5702,\n  \"lng\": -108.465\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/unidades/1/estado",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"disponible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR coordenadas (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/unidades/1/ubicacion",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Reportes",
+      "item": [
+        {
+          "name": "Salud",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/reportes/salud"
+          }
+        },
+        {
+          "name": "Listar reportes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/reportes"
+          }
+        },
+        {
+          "name": "Abiertos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/reportes?estado=abierto"
+          }
+        },
+        {
+          "name": "Crear reporte (despacha M-01)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/reportes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_incidente\": \"incendio\",\n  \"direccion\": \"Blvd. Central y Calle 12, Guasave\",\n  \"notas\": \"Humo negro en bodega\",\n  \"unidad_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR unidad ocupada (409) - repetir",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/reportes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_incidente\": \"rescate\",\n  \"direccion\": \"Av. Insurgentes 45\",\n  \"notas\": \"\",\n  \"unidad_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cerrar reporte (cambia el id)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/reportes/4/cerrar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Comunicación",
+      "item": [
+        {
+          "name": "Salud",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/mensajes/salud"
+          }
+        },
+        {
+          "name": "Listar mensajes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/mensajes"
+          }
+        },
+        {
+          "name": "Nuevos desde id 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              }
+            ],
+            "url": "{{base}}/mensajes?desde=1"
+          }
+        },
+        {
+          "name": "Enviar mensaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/mensajes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remitente\": \"M-01\",\n  \"contenido\": \"En camino\",\n  \"tipo\": \"normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Enviar alerta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base}}/mensajes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remitente\": \"Pipa-01\",\n  \"contenido\": \"Solicitar apoyo\",\n  \"tipo\": \"alerta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

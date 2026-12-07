@@ -1,0 +1,19 @@
+flowchart LR
+    FE["🖥️ Página web<br/>GitHub Pages<br/>index.html + app.js (Leaflet)"]
+    subgraph SOA["Supabase Edge Functions · REST + JSON"]
+        U["🚒 Servicio Unidades y GPS<br/>función: unidades"]
+        R["📋 Servicio Reportes<br/>función: reportes"]
+        C["📻 Servicio Comunicación<br/>función: mensajes"]
+    end
+    subgraph BD["Supabase PostgreSQL · RLS activado"]
+        DU[("tabla unidades")]
+        DR[("tabla reportes")]
+        DC[("tabla mensajes")]
+    end
+    FE -- "GET /unidades cada 2 s<br/>PUT ubicacion / estado" --> U
+    FE -- "GET/POST /reportes cada 3 s<br/>PUT /reportes/:id/cerrar" --> R
+    FE -- "GET/POST /mensajes cada 3 s" --> C
+    R -- "REST: GET /unidades/:id<br/>PUT /unidades/:id/estado" --> U
+    U --> DU
+    R --> DR
+    C --> DC
