@@ -185,3 +185,18 @@ textarea { resize: vertical; }
   .mapa-contenedor { min-height: 380px; }
   .panel { min-height: 420px; }
 }
+
+.separador-dia {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 4px;
+}
+
+.separador-dia span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0.8;
+}

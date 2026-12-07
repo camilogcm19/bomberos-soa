@@ -290,6 +290,21 @@ document.getElementById('ver-cerrados').onchange = refrescarReportes;
 // =============================================================
 const chat = document.getElementById('chat');
 let ultimoMensajeId = 0;
+let ultimoDiaChat = '';
+
+function etiquetaDia(iso) {
+  const f = new Date(iso);
+  const hoy = new Date();
+  const esHoy =
+    f.getDate() === hoy.getDate() &&
+    f.getMonth() === hoy.getMonth() &&
+    f.getFullYear() === hoy.getFullYear();
+
+  if (esHoy) return 'Hoy';
+  const d = String(f.getDate()).padStart(2, '0');
+  const m = String(f.getMonth() + 1).padStart(2, '0');
+  return `${d}/${m}/${f.getFullYear()}`;
+}
 
 async function refrescarMensajes() {
   let nuevos;
@@ -301,7 +316,15 @@ async function refrescarMensajes() {
   if (!nuevos.length) return;
   const abajo = ultimoMensajeId === 0 || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 40;
   const yo = document.getElementById('sel-remitente').value;
+
   nuevos.forEach(m => {
+    const f = new Date(m.fecha_hora);
+    const claveDia = `${f.getFullYear()}-${f.getMonth()}-${f.getDate()}`;
+    if (claveDia !== ultimoDiaChat) {
+      chat.append(el('div', { className: 'separador-dia' }, el('span', { textContent: etiquetaDia(m.fecha_hora) })));
+      ultimoDiaChat = claveDia;
+    }
+
     chat.append(el('div', { className: `msg ${m.tipo}${m.remitente === yo ? ' propio' : ''}` },
       el('div', { className: 'meta' }, el('b', { textContent: m.remitente }), el('span', { textContent: hora(m.fecha_hora) })),
       el('div', { className: 'cuerpo', textContent: (m.tipo === 'alerta' ? '🆘 ' : '') + m.contenido })));
@@ -309,7 +332,6 @@ async function refrescarMensajes() {
   });
   if (abajo) chat.scrollTop = chat.scrollHeight;
 }
-
 async function enviarMensaje(contenido, tipo = 'normal') {
   const remitente = document.getElementById('sel-remitente').value || 'Base';
   try {

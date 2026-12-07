@@ -10,18 +10,18 @@
 <body>
   <header class="topbar">
     <div class="marca">
-      <span class="logo">🚒</span>
+      <span class="logo" aria-hidden="true">🚒</span>
       <div>
         <h1>Central de Bomberos</h1>
         <p>Panel de despacho · Arquitectura Orientada a Servicios · Supabase + GitHub Pages</p>
       </div>
     </div>
-    <div class="servicios-estado">
+    <div class="servicios-estado" aria-label="Estado de los servicios">
       <span class="pill" id="pill-unidades"><i></i>Unidades</span>
       <span class="pill" id="pill-reportes"><i></i>Reportes</span>
       <span class="pill" id="pill-comunicacion"><i></i>Comunicación</span>
     </div>
-    <div class="reloj" id="reloj">--:--:--</div>
+    <div class="reloj" id="reloj" aria-live="off">--:--:--</div>
   </header>
 
   <main class="tablero">
@@ -33,13 +33,13 @@
       </div>
       <div class="mapa-contenedor">
         <div id="mapa"></div>
-        <div class="desconectado" id="caida-unidades">
+        <div class="desconectado" id="caida-unidades" role="alert">
           ⚠ Servicio de Unidades fuera de línea<br><small>Se muestra la última posición conocida</small>
         </div>
       </div>
       <div class="simulador">
         <select id="sim-unidad" aria-label="Unidad a simular"></select>
-        <button id="btn-simular" class="btn btn-primario">▶ Simular recorrido</button>
+        <button type="button" id="btn-simular" class="btn btn-primario">▶ Simular recorrido</button>
       </div>
       <p class="ayuda">Tip: haz clic en el mapa para elegir el destino del recorrido.</p>
       <ul class="lista-unidades" id="lista-unidades"></ul>
@@ -51,7 +51,7 @@
         <h2>Bitácora de reportes</h2>
         <span class="etiqueta">fn: reportes</span>
       </div>
-      <div class="desconectado-banda" id="caida-reportes">
+      <div class="desconectado-banda" id="caida-reportes" role="alert">
         ⚠ Servicio de Reportes fuera de línea. El mapa y el chat siguen funcionando.
       </div>
       <form id="form-reporte" class="formulario">
@@ -87,7 +87,14 @@
       <div class="tabla-scroll">
         <table class="tabla">
           <thead>
-            <tr><th>#</th><th>Tipo</th><th>Dirección</th><th>Unidad</th><th>Hora</th><th></th></tr>
+            <tr>
+              <th>#</th>
+              <th>Tipo</th>
+              <th>Dirección</th>
+              <th>Unidad</th>
+              <th>Hora</th>
+              <th aria-label="Acciones"></th>
+            </tr>
           </thead>
           <tbody id="tabla-reportes"></tbody>
         </table>
@@ -100,17 +107,17 @@
         <h2>Comunicación</h2>
         <span class="etiqueta">fn: mensajes</span>
       </div>
-      <div class="desconectado-banda" id="caida-comunicacion">
+      <div class="desconectado-banda" id="caida-comunicacion" role="alert">
         ⚠ Servicio de Comunicación fuera de línea
       </div>
       <label class="remitente">Hablando como
         <select id="sel-remitente"><option value="Base">Base</option></select>
       </label>
-      <div class="chat" id="chat"></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
       <div class="rapidos">
-        <button class="btn btn-rapido" data-texto="En camino" data-estado="en_ruta">🚒 En camino</button>
-        <button class="btn btn-rapido" data-texto="En escena" data-estado="en_escena">📍 En escena</button>
-        <button class="btn btn-alerta" data-texto="Solicitar apoyo" data-tipo="alerta">🆘 Solicitar apoyo</button>
+        <button type="button" class="btn btn-rapido" data-texto="En camino" data-estado="en_ruta">🚒 En camino</button>
+        <button type="button" class="btn btn-rapido" data-texto="En escena" data-estado="en_escena">📍 En escena</button>
+        <button type="button" class="btn btn-alerta" data-texto="Solicitar apoyo" data-tipo="alerta">🆘 Solicitar apoyo</button>
       </div>
       <form id="form-chat" class="chat-envio">
         <input id="txt-mensaje" type="text" placeholder="Escribe un mensaje corto…" maxlength="280" autocomplete="off">
